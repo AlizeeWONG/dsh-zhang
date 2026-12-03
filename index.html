@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>张长世 · DSH 入口</title>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;
+       font:15px/1.7 -apple-system,"Segoe UI","Noto Sans SC",sans-serif;
+       background:linear-gradient(160deg,#0f172a,#1e293b);color:#e2e8f0}
+  .card{max-width:560px;padding:40px 36px;border-radius:18px;
+        background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+        box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+  h1{margin:0 0 6px;font-size:22px;font-weight:650;letter-spacing:.3px}
+  .sub{color:#94a3b8;font-size:13px;margin-bottom:26px}
+  a.go{display:block;text-align:center;padding:14px;border-radius:11px;
+       background:#2563eb;color:#fff;text-decoration:none;font-weight:600;
+       transition:.18s}
+  a.go:hover{background:#1d4ed8;transform:translateY(-1px)}
+  .alt{margin-top:16px;font-size:13px;color:#94a3b8;text-align:center}
+  .alt a{color:#60a5fa}
+  .note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+        font-size:12px;color:#64748b;line-height:1.8}
+  code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>张长世 · DSH 工作台</h1>
+  <div class="sub">DeepSeek Harness · 调控中心</div>
+  <a class="go" id="go" href="#">进入 DSH →</a>
+  <div class="alt">备用：<a id="alt" href="#">备用地址</a></div>
+  <div class="note">
+    本页只做跳转，不转发任何数据。<br>
+    目标地址可随时在此调整：<code>index.html</code> 里的 <code>PRIMARY</code> / <code>BACKUP</code>。
+  </div>
+</div>
+<script>
+  // 当前 DSH 公网入口（换域名时改这两行，推送到 GitHub 即生效）
+  const PRIMARY = "https://chuck-fire-fifteen-joshua.trycloudflare.com/";
+  const BACKUP  = "https://zhang.182-44-79-80.nip.io:888/";
+  const go = document.getElementById("go");
+  const alt = document.getElementById("alt");
+  go.href = PRIMARY;
+  alt.href = BACKUP;
+  // 直达：带着查询参数一起跳过去
+  go.addEventListener("click", (e) => {
+    e.preventDefault();
+    location.replace(PRIMARY + (location.search || ""));
+  });
+</script>
+</body>
+</html>
